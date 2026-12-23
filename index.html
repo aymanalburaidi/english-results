@@ -506,8 +506,8 @@ function behNote() {
 
 function boardView() {
   const v = h('section', { class: 'step board', 'data-loading': saveState === 'loading' });
-  v.append(h('h2', {}, `حصل الطالب على <b class="big">${P.score}</b> من 10`));
-  v.append(h('p', { class: 'band' }, band(P.score)));
+  v.append(h('h2', {}, `حصل الطالب على <b class="big">${P.score}</b> من ${P.full}`));
+  v.append(h('p', { class: 'band' }, band(P.qs.filter((q) => q.st === 'ok').length)));
   v.append(chips());
   if (P.steps.length) {
     const n = P.steps.filter((_, i) => done(i)).length;
@@ -572,8 +572,8 @@ function scoreBox() {
     return box;
   }
   if (saveState !== 'on' || !S.answered) return null;
-  box.append(h('div', { class: 'eq', role: 'img', 'aria-label': `${P.score} درجة الاختبار، زائد ${S.improvement} تحسين، يساوي ${S.newScore} من 10` },
-    `<div class="eq-c"><b>${P.score}</b><span>الاختبار</span></div><span class="eq-o">+</span><div class="eq-c imp"><b>${S.improvement}</b><span>التحسين</span></div><span class="eq-o">=</span><div class="eq-c new"><b>${S.newScore}</b><span>من 10</span></div>`));
+  box.append(h('div', { class: 'eq', role: 'img', 'aria-label': `${P.score} درجة الاختبار، زائد ${S.improvement} تحسين، يساوي ${S.newScore} من ${P.full}` },
+    `<div class="eq-c"><b>${P.score}</b><span>الاختبار</span></div><span class="eq-o">+</span><div class="eq-c imp"><b>${S.improvement}</b><span>التحسين</span></div><span class="eq-o">=</span><div class="eq-c new"><b>${S.newScore}</b><span>من ${P.full}</span></div>`));
   box.append(h('p', { class: 'band' }, S.done ? `أجاب عن الأسئلة كلها: ${S.correct} صحيحة من ${S.total}. حُفظت الدرجة عند معلم المادة.` : `أجاب عن ${S.answered} من ${S.total}، وما أُجيب عنه محفوظ عند معلم المادة.`));
   return box;
 }
@@ -761,7 +761,7 @@ function fillPrint() {
   const imp = document.querySelector('#print [data-print="imp"]'), nw = document.querySelector('#print [data-print="new"]'), beh = document.querySelector('#print [data-print="beh"]');
   if (!imp || !S) return;
   imp.innerHTML = S.done ? `<b>${S.improvement}</b> (${S.correct} من ${S.total})` : S.answered ? `لم يكتمل (${S.answered} من ${S.total})` : 'لم يُؤدَّ بعد';
-  nw.innerHTML = S.done ? `<b>${S.newScore}</b> / 10` : '—';
+  nw.innerHTML = S.done ? `<b>${S.newScore}</b> / ${P.full}` : '—';
   if (S.behaviour) { beh.hidden = false; beh.textContent = BEH; }
 }
 </script>
