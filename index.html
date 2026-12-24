@@ -666,7 +666,7 @@ async function call(body, ms = 15000) {
 // «جرّب نفسك» one card at a time → back to the board (also with the phone's back button)
 let view = 'board';  // 'board', the index of P.steps, or 'end' (the journey's last screen)
 let part = {};       // per question: 0 his answer, 1 the explanation, 2 the shots; and part.end: 0 the score, 1 what comes next
-const BANNER = false; // the banner of فرّة (report.mjs --no-banner leaves it out)
+const BANNER = true; // the banner of فرّة (report.mjs --no-banner leaves it out)
 let cardAt = {};     // per question: which «جرّب نفسك» card is on screen (none = the first open one, or all when done)
 let shown = {};      // per question: the reason / the home activity already opened
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
