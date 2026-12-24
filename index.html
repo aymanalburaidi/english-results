@@ -504,6 +504,36 @@ h1, h2, h3, .btn, .verdict, .cheer { font-family: var(--hd); }
   .board:has(.farrah) .hero { height: 128px; }
   .board:has(.farrah) .hero .scene { height: 212px; top: 0; }
   .board .chips { margin-bottom: 4px; }
+
+  /* the owner: no page bar on screen (it stays on the printed report), and what matters less is smaller */
+  body:not(.preview) > .top { display: none; }
+  .what { color: var(--pale); font-size: 16px; line-height: 1.6; }
+  .what b { color: #fff; }
+  .open main { padding-top: 6px; }
+  .who-n { font-size: 19px; }
+  .who .fold.night > summary { font-size: 16px; min-height: 44px; }
+  .who .fold p { font-size: 16px; }
+  .training .who { display: none; }
+  .training .trip { min-height: 44px; padding-inline-end: 98px; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+  .training .trip p { font-size: 16px; }
+  .training .tballs { gap: 4px; justify-content: flex-start; align-items: center; padding: 4px; min-width: 0; }
+  .training .tballs i { flex: 0 1 13px; width: auto; height: auto; min-width: 0; aspect-ratio: 1; }
+  .training .tballs i.now { outline-width: 1.5px; }
+  .hand > .back, .qview > .back { font-size: 16px; padding: 2px 10px; border-width: 1px; border-radius: 10px; gap: 4px; }
+  .parts li { border-top-width: 3px; font-size: 15px; line-height: 1.3; padding-top: 2px; }
+  .qview { gap: 8px !important; }
+  .qview > h2 { font-size: 19px; }
+  .qview .tag { font-size: 16px; }
+  .cmp-l { font-size: 16px; }
+  .explain { gap: 6px; }
+  .explain h2 { font-size: 20px; }
+  .explain .fold > summary, .board .fold > summary { font-size: 17px; min-height: 44px; padding-block: 2px; }
+  .explain .fold p { font-size: 17px; }
+  .why-body { line-height: 1.65; }
+  .quiz-i, .trycard .tc-n { font-size: 16px; }
+  .foot { padding-top: 8px; }
+  main .foot .btn.primary { min-height: 52px; font-size: 20px; padding-block: 6px; }
+  .foot .btn.ghost { min-height: 52px; font-size: 17px; padding: 4px 14px; border-width: 1px; }
 }
 </style>
 </head>
@@ -515,6 +545,7 @@ h1, h2, h3, .btn, .verdict, .cheer { font-family: var(--hd); }
 
 <main id="app">
   <section id="ask" class="ask" aria-labelledby="ask-h">
+    <p class="what">اختبار اللغة الإنجليزية · الفترة الثانية · الصف الخامس والسادس<br>معلم المادة: <b class="nw">أيمن البريدي</b></p>
     <h2 id="ask-h">اعرف نتيجة الطالب وساعده على التحسّن</h2>
     <form id="form" autocomplete="off" novalidate>
       <label for="nid">رقم هوية الطالب</label>
@@ -712,7 +743,7 @@ function fold(title, ...inside) { const d = h('details', { class: 'fold' }, `<su
 const toPart = (k, n) => { part[k] = n; render(); };
 
 function who() {
-  return h('header', { class: 'who' }, `<h2 class="who-n">${P.name}</h2><details class="fold night"><summary>بيانات الطالب</summary><p>${P.school} · الصف ${P.grade} · فصل ${P.cls}</p><p>رقم الجلوس ${P.seat} · النموذج ${P.form} · معلم المادة: <span class="nw">${P.teacher}</span></p></details>`);
+  return h('header', { class: 'who' }, `<h2 class="who-n">${P.name}</h2><details class="fold night"><summary>بيانات الطالب</summary><p>اختبار اللغة الإنجليزية · الفترة الثانية</p><p>${P.school} · الصف ${P.grade} · فصل ${P.cls}</p><p>رقم الجلوس ${P.seat} · النموذج ${P.form} · معلم المادة: <span class="nw">${P.teacher}</span></p></details>`);
 }
 
 function behNote() {
