@@ -67,6 +67,9 @@ label { font-weight: 500; color: var(--deep); }
 #nid:focus { outline: none; border-color: var(--teal); background: var(--paper); }
 .msg { color: var(--bad); min-height: 1.75em; }
 .note { color: var(--mute); font-size: 18px; }
+.notice { background: var(--goldT); color: #4A3000; border: 1px solid var(--goldL); border-radius: var(--r); padding: 14px 16px; font-size: 18px; line-height: 1.6; }
+.notice b { font-size: 20px; }
+.notice p { margin: 4px 0 0; }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 10px 20px; border-radius: 12px; border: 2px solid transparent; font-weight: 500; cursor: pointer; transition: background-color .2s, border-color .2s, transform .15s var(--ease); }
@@ -546,6 +549,7 @@ h1, h2, h3, .btn, .verdict, .cheer { font-family: var(--hd); }
 <main id="app">
   <section id="ask" class="ask" aria-labelledby="ask-h">
     <p class="what">اختبار اللغة الإنجليزية · الفترة الثانية · الصف الخامس والسادس<br>معلم المادة: <b class="nw">أيمن البريدي</b></p>
+    <div class="notice" role="note"><b>انتهى الوقت المتاح لتحسين الدرجة، بسبب رفع الدرجات للرصد.</b><p>ويمكن للطالب الاستمرار في التدريب للاستفادة.</p></div>
     <h2 id="ask-h">اعرف نتيجة الطالب وساعده على التحسّن</h2>
     <form id="form" autocomplete="off" novalidate>
       <label for="nid">رقم هوية الطالب</label>
